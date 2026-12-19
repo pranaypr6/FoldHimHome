@@ -36,7 +36,7 @@ function dryset(F){const it=LV[lv].it,o={};it.forEach((f,i)=>{if(f.t!='fire'||sh
  const lo=f.a<r.a?f:r,hi=f.a<r.a?r:f;if(vis(F,hi.a)-vis(F,lo.b)<=TOUCH){o[i]=1;o[j]=1}})});return o}
 function outcome(){const F=closed(),d=dryset(F),it=LV[lv].it.map((q,i)=>({q,i,b:band(q)})).sort((x,y)=>x.b[0]-y.b[0]);
  for(const h of it){if(shown(F,h.b[0],h.b[1])<=HOP||d[h.i])continue;  return{win:false,why:h.q.t,i:h.i,stop:vis(F,h.b[0])+(h.q.t=='tiger'?-26:5)}}
- return{win:true,stop:vis(F,HOME)-6}}
+ return{win:true,stop:vis(F,HOME)-16}}
 
 // ---- drawing the whole unfolded page ----
 const wx=x=>(x+PW/2)*s,wy=p=>(L-p)*s;
@@ -60,11 +60,13 @@ function world(){const it=LV[lv].it,tile=ATLAS.ground;
    if(d>0&&d<1)for(let c=0;c<5;c++)spr('puff'+c%2,-120+c*60,q.b-h/2+d*30,.9,1-d)}});
  spr(mode=='won'?'house_open':'house',0,HOME,.8);
  it.forEach((q,i)=>{if(q.t!='tiger')return;const got=mode=='lost'&&res&&res.i==i;spr(got?'tiger_got':mode=='walk'?'tiger_grin':'tiger_idle',0,q.p,1,1-hid(q.p-R,q.p+R))});
- if(mode=='won'&&endT>.25)return; // he is inside
- let n='man_calm';if(mode=='walk')n='man_walk'+Math.floor(T*10)%8;else if(mode=='lost')n=res.why=='fire'?'man_soot':'man_scared';else if(mode=='won')n='man_happy';else if(T%3.4<.13)n='man_blink';
- const sink=mode=='lost'&&res.why=='river'?Math.min(endT*30,22):0;
- if(sink){w.save();w.beginPath();w.rect(0,0,PW*s,wy(man.p-2));w.clip()}
- spr(n,0,man.p-sink,.9);if(sink){w.restore();for(let c=0;c<4;c++)spr('drop',(c-1.5)*16,man.p+10+Math.abs(Math.sin(endT*5+c))*26,1,Math.max(0,1-endT*.8))}}
+}
+// he is drawn on top of the folded page, so a crease never cuts him
+function sg(n,x,y,sc=1,al=1){const A=ATLAS[n];g.globalAlpha=al;g.drawImage(atlas,A[0],A[1],A[2],A[3],X0+(PW/2+x+A[4]*sc)*k,y+A[5]*sc*k,A[6]*sc*k,A[7]*sc*k);g.globalAlpha=1}
+function hero(){let n='man_calm';if(mode=='walk')n='man_walk'+Math.floor(T*10)%8;else if(mode=='lost')n=res.why=='fire'?'man_soot':'man_scared';else if(mode=='won')n='man_happy';else if(T%3.4<.13)n='man_blink';
+ const sink=mode=='lost'&&res.why=='river'?Math.min(endT*30,22):0,y=Y(man.p),hop=mode=='won'?Math.abs(Math.sin(endT*7))*Math.max(0,1-endT*.5)*10*k:0;
+ if(sink){g.save();g.beginPath();g.rect(0,0,cw,y-2*k);g.clip()}
+ sg(n,0,y+sink*k-hop,.9);if(sink){g.restore();for(let c=0;c<4;c++)sg('drop',(c-1.5)*16,y-(10+Math.abs(Math.sin(endT*5+c))*26)*k,1,Math.max(0,1-endT*.8))}}
 
 // ---- the folded page on screen ----
 const amt=f=>ease(Math.max(0,Math.min(1,f.t)));
@@ -82,6 +84,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
   g.fillStyle=gr;g.fillRect(X0,y,W,9*k);g.fillStyle=`rgba(255,255,255,${.5*e})`;g.fillRect(X0,Y(f.b)-1.2,W,1.2)}
  if(drag&&drag.b-drag.a>2){const y1=Y(drag.b),y2=Y(drag.a);g.fillStyle='rgba(255,255,255,.4)';g.fillRect(X0,y1,W,y2-y1);g.setLineDash([7,5]);g.strokeStyle='#2a2230';g.lineWidth=2;
   g.beginPath();g.moveTo(X0,y1);g.lineTo(X0+W,y1);g.moveTo(X0,y2);g.lineTo(X0+W,y2);g.stroke();g.setLineDash([])}
+ hero();
  for(const sgn of[-1,1]){const A=ATLAS.tape;g.save();g.translate(X0+W/2+sgn*(W/2-8),Y0+3);g.rotate(sgn*-.5);g.drawImage(atlas,A[0],A[1],A[2],A[3],A[4]*k,A[5]*k,A[6]*k,A[7]*k);g.restore()}
  const hint=mode=='fold'&&!drag&&!folds.length&&idle>(lv==0?1.6:fails>1?1:1e9);
  if(hint){const[a,b]=LV[lv].sol,u=(idle*.55)%1.5,q=Math.min(1,u),A=ATLAS.hand,y=Y(b+6)+(Y(a-6)-Y(b+6))*ease(q),al=u>1.2?(1.5-u)/.3:Math.min(1,u*5);
