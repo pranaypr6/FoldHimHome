@@ -3,68 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fold Him Home: Paper Puzzle for Android</title>
-<meta name="description" content="A paper folding puzzle game for Android. Fold the page to hide tigers, rivers and fire, and get him home. Coming soon on Google Play.">
+<title>Fold Him Home: Paper Puzzle for Android. Play it right here.</title>
+<meta name="description" content="A paper folding puzzle game for Android. This page is a level: fold it to get him home. Tigers, rivers, fire, and one sheet of paper.">
 <link rel="canonical" href="https://pranaypr6.github.io/FoldHimHome/">
 <meta property="og:title" content="Fold Him Home: Paper Puzzle">
-<meta property="og:description" content="Fold the paper. Hide the danger. Get him home. A folding puzzle that teases your brain.">
+<meta property="og:description" content="This page is a puzzle. Fold it and get him home.">
 <meta property="og:image" content="https://pranaypr6.github.io/FoldHimHome/assets/og.jpg">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#12343d">
 <link rel="icon" href="assets/icon.png">
+<link rel="preload" as="image" href="assets/atlas.webp">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'+(function(){try{return localStorage.fhh_open?'':' shut'}catch(e){return ' shut'}})()</script>
 </head>
 <body>
 <header class="hero">
-  <img class="icon" src="assets/icon.png" alt="Fold Him Home app icon" width="112" height="112">
-  <h1>Fold Him Home</h1>
-  <p class="tag">Fold the paper. Hide the danger. Get him home.</p>
-  <!-- PLAY_LINK: when the game is live, replace the next line with:
-  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.foldhimhome.game">Get it on Google Play</a></p> -->
-  <p class="soon"><span class="pill">Coming soon on Google Play</span> The game is still being made. It is not available to download yet.</p>
+  <div class="words">
+    <p class="brand"><img src="assets/icon.png" alt="" width="44" height="44"> Fold Him Home</p>
+    <h1>This page is a puzzle. <br>Fold it.</h1>
+    <p id="say" class="say">A man wants to walk home. A tiger, a river and a fire are in the way, all drawn on one sheet of paper. You cannot move them. You can only fold the paper.</p>
+    <div class="ctl">
+      <div class="meter" aria-hidden="true"><span>Paper left</span><div id="bar"><i></i></div></div>
+      <div class="btns"><button id="go" class="btn">GO</button><button id="unfold" class="ghost" disabled>Unfold</button></div>
+      <p id="dots" aria-hidden="true"><b class="on">1</b><b>2</b><b>3</b></p>
+    </div>
+  </div>
+  <div class="desk"><canvas id="paper" aria-label="A playable level: drag across the paper to fold it"></canvas></div>
 </header>
 
-<main>
-<section>
-  <h2>A puzzle made of one sheet of paper</h2>
-  <p>A man wants to walk home. A tiger, a river and a fire are in the way, all drawn on one page. You cannot move them. You can only fold the paper.</p>
-  <p>Fold a strip of the page away and whatever was on it is gone, and the two sides meet. Press GO and he walks. That is the whole game, and it gets tricky fast.</p>
-</section>
+<div id="stub">
+  <div class="pleats" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p><b>The rest of this page is folded away.</b> Get him home and it opens.</p>
+  <button id="open" class="ghost">Or just open it</button>
+</div>
 
-<section class="shots" aria-label="Screenshots">
+<main id="rest">
+<div class="leaf"><section>
+  <h2>One sheet of paper. That is the whole game.</h2>
+  <p>Fold a strip of the page away and whatever was drawn on it is gone, and the two sides meet. Then press GO and watch what happens to him.</p>
+  <p>The three puzzles at the top are the first levels. They are the easy ones.</p>
+  <!-- PLAY_LINK: when the game is live, replace the next line with:
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.foldhimhome.game">Get it on Google Play</a></p> -->
+  <p class="soon"><span class="pill">Coming soon on Google Play</span> Still being made. Free, for Android.</p>
+</section></div>
+
+<div class="leaf"><div class="shots" aria-label="Screenshots">
   <img src="assets/shot1.jpg" alt="First level: a tiger on the path home" width="270" height="600" loading="lazy">
   <img src="assets/shot2.jpg" alt="A boulder waits above a river and a hole" width="270" height="600" loading="lazy">
   <img src="assets/shot3.jpg" alt="A night level with lanterns" width="270" height="600" loading="lazy">
   <img src="assets/shot4.jpg" alt="The map of levels as a winding path" width="270" height="600" loading="lazy">
-</section>
+</div></div>
 
-<section>
-  <h2>What you will meet</h2>
-  <ul>
-    <li><b>Paper is limited.</b> Every fold uses some. Spend it well.</li>
-    <li><b>Rivers put fires out.</b> Fold them together and both are safe to cross.</li>
-    <li><b>Keys and gates.</b> Sometimes the clever move is to give the key up.</li>
-    <li><b>Milk for the tiger.</b> A fed tiger sleeps.</li>
-    <li><b>Fire burns wood.</b> A locked gate is wood. So is your bridge.</li>
-    <li><b>A rolling stone.</b> It fills the first hole it finds, or flattens whoever is in the way.</li>
-    <li><b>Wet ink.</b> Fold over fresh paint and it prints a copy.</li>
+<div class="leaf"><section>
+  <h2>Then the page starts fighting back</h2>
+  <ul class="grid">
+    <li><b>Keys and gates</b>A key opens a gate. Sometimes the clever move is to give the key up.</li>
+    <li><b>Milk for the tiger</b>A fed tiger sleeps. So does a snake. There is one bowl.</li>
+    <li><b>Fire burns wood</b>A locked gate is wood. So is your bridge.</li>
+    <li><b>A rolling stone</b>It fills the first hole it finds, or flattens whoever stands below.</li>
+    <li><b>Wet ink</b>Fold over fresh paint and it prints a copy on the other side.</li>
+    <li><b>A friend</b>She walks home with him. Fold her away and he goes home alone.</li>
   </ul>
-  <p>Each chapter adds one new idea and has its own look: clear day, golden evening, monsoon rain, a night of lanterns.</p>
-</section>
+  <p>Each chapter adds one idea and has its own look: clear day, golden evening, monsoon rain, a night of lanterns.</p>
+</section></div>
 
-<section>
+<div class="leaf"><section>
   <h2>Made to be fair</h2>
   <ul>
     <li>Every level has one clever idea, and you can see everything that counts.</li>
-    <li>When a plan fails, you watch why it fails.</li>
-    <li>Hints show one step at a time, not the whole answer.</li>
+    <li>When a plan fails, you watch why it fails, and your folds are kept.</li>
+    <li>Hints show one step at a time, never the whole answer.</li>
     <li>Works offline. No account. For players aged 13 and up.</li>
   </ul>
-</section>
+</section></div>
 </main>
 
 <footer>
   <p><a href="privacy.html">Privacy policy</a></p>
   <p class="small">Fold Him Home is an independent game. Android and Google Play are trademarks of Google LLC.</p>
 </footer>
+<script src="atlas.js"></script>
+<script src="game.js"></script>
+<script>
+(function(){var h=document.documentElement,open=function(){h.classList.remove('shut');try{localStorage.fhh_open=1}catch(e){}};
+document.getElementById('open').onclick=open;document.addEventListener('fhh-win',function(){setTimeout(open,700)})})();
+</script>
+<noscript><style>.desk,.ctl{display:none}</style></noscript>
 </body>
 </html>
