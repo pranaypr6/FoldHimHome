@@ -21,8 +21,8 @@ const atlas=new Image();atlas.src='assets/atlas.webp';
 let k=1,dpr=1,s=1,cw=0,ch=0,Y0=0,X0=0,lv=0,folds=[],mode='fold',fails=0,idle=0,T=0,last=0,man={p:START,v:START},res=null,drag=null,bits=[],dry=[],seen=true,endT=0;
 const padT=12,padB=18,padX=10;
 
-function size(){const box=cv.parentElement.clientWidth,room=Math.max(380,innerHeight-(innerWidth<760?306:150));
- k=Math.max(.55,Math.min((Math.min(box,400)-2*padX)/PW,(room-padT-padB)/L));dpr=Math.min(devicePixelRatio||1,2.5);
+function size(){const box=cv.parentElement.clientWidth-36,room=Math.max(380,innerHeight-(innerWidth<901?250:290));
+ k=Math.max(.55,Math.min((Math.min(box,364)-2*padX)/PW,(room-padT-padB)/L));dpr=Math.min(devicePixelRatio||1,2.5);
  cw=Math.round(PW*k+2*padX);ch=Math.round(L*k+padT+padB);cv.style.width=cw+'px';cv.style.height=ch+'px';cv.width=cw*dpr;cv.height=ch*dpr;
  s=k*dpr;wc.width=Math.round(PW*s);wc.height=Math.round(L*s);Y0=ch-padB;X0=padX}
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -36,7 +36,7 @@ function dryset(F){const it=LV[lv].it,o={};it.forEach((f,i)=>{if(f.t!='fire'||sh
  const lo=f.a<r.a?f:r,hi=f.a<r.a?r:f;if(vis(F,hi.a)-vis(F,lo.b)<=TOUCH){o[i]=1;o[j]=1}})});return o}
 function outcome(){const F=closed(),d=dryset(F),it=LV[lv].it.map((q,i)=>({q,i,b:band(q)})).sort((x,y)=>x.b[0]-y.b[0]);
  for(const h of it){if(shown(F,h.b[0],h.b[1])<=HOP||d[h.i])continue;  return{win:false,why:h.q.t,i:h.i,stop:vis(F,h.b[0])+(h.q.t=='tiger'?-26:5)}}
- return{win:true,stop:vis(F,HOME)-16}}
+ return{win:true,stop:vis(F,HOME)-30}}
 
 // ---- drawing the whole unfolded page ----
 const wx=x=>(x+PW/2)*s,wy=p=>(L-p)*s;
